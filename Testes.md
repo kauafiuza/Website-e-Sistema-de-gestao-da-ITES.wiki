@@ -29,9 +29,12 @@ Página da atividade de testes de software do Portal e Sistema de Gestão da ITE
 2. No job **e2e**, o *Summary* mostra a tabela de casos aprovados e reprovados.
 3. No job **e2e**, abra a etapa *Publicar relatório de testes*: no fim do log há o link para baixar `relatorio-testes-e2e`. Descompacte e abra `playwright-report/index.html`.
 
-## Resultado da primeira execução (EX01)
+## Resultado das execuções
 
-19 casos aprovados, 2 reprovados e 3 não executados, na [execução 49797981177](https://github.com/kauafiuza/Website-e-Sistema-de-gestao-da-ITES/actions/runs/49797981177). Os testes revelaram duas falhas reais do sistema:
+- **EX01** ([execução 49797981177](https://github.com/kauafiuza/Website-e-Sistema-de-gestao-da-ITES/actions/runs/49797981177)): 19 aprovados, 2 reprovados e 3 não executados. A análise levou ao ajuste dos testes e à criação do CT25.
+- **EX02** ([CI do commit 253cd9a](https://github.com/kauafiuza/Website-e-Sistema-de-gestao-da-ITES/commit/253cd9a3bb846792f77f84ae5ef971dad4d6cda8)): **23 aprovados e 2 reprovados** (CT21 e CT25).
+
+Os 2 reprovados são falhas reais do sistema:
 
 - **F01 — O papel "Gestor de demandas" não tem permissões (CT21).** A API responde 403 para quem tem esse papel, porque a migração `V23__ites_domain.sql` não associa permissões a ele.
 - **F02 — A fila de demandas sem filtro devolve erro 500 (CT25).** A tela "Gestão de demandas" abre com o filtro "Todas" e mostra "Você não tem permissão…" até para o administrador. A causa é a consulta `(? IS NULL OR d.status=?)` com parâmetro nulo no PostgreSQL.
